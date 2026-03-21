@@ -15,11 +15,11 @@ RUN pip install opencv-contrib-python==4.5.4.60 scipy pympler torch open3d sciki
 RUN apt-get install -y git-all
 WORKDIR /workspace/src
 RUN git clone https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git -b humble
-RUN git clone https://gitioc.upc.edu/robots/kinenik.git
+RUN git clone https://gitioc.upc.edu/dominik.urbaniak/kinenik.git
 RUN git clone https://github.com/davidorchansky/gazebo_ros_link_attacher -b humble-devel
 RUN apt-get install -y python3-colcon-common-extensions
 WORKDIR /
-RUN git clone https://github.com/mginesi/dmp_pp
+RUN git clone https://github.com/DominikUrbaniak/dmp_pp
 WORKDIR /dmp_pp
 RUN pip install -e .
 WORKDIR /workspace/src
@@ -39,4 +39,7 @@ RUN apt-get update && \
     ros-humble-gripper-controllers \
     ros-humble-moveit && \
     rm -rf /var/lib/apt/lists/*
-
+RUN git clone https://github.com/DominikUrbaniak/obst-avoid-dmp-pi2.git
+WORKDIR /workspace
+RUN . /opt/ros/humble/setup.sh && \
+  colcon build
